@@ -31,9 +31,6 @@ def force_text(s, encoding='utf-8', strings_only=False, errors='strict'):
     strings, rather than kept as lazy objects.
     If strings_only is True, don't convert (some) non-string-like objects.
     """
-    # Handle the common case first for performance reasons.
-    if issubclass(type(s), six.text_type):
-        return s
     if strings_only and is_protected_type(s):
         return s
     try:
