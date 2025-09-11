@@ -74,13 +74,6 @@ class Generator(object):
         """
         setattr(self, name, method)
 
-    def parse(self, text):
-        """
-        Replaces tokens (like '{{ tokenName }}' or '{{tokenName}}')
-        with the result from the token method call.
-        """
-        return _re_token.sub(self.__format_token, text)
-
     def __format_token(self, matches):
         formatter = list(matches.groups())
         formatter[1] = self.format(formatter[1])
