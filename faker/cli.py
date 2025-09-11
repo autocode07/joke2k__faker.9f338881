@@ -36,11 +36,6 @@ def print_provider(doc, provider, formatters, excludes=None, output=None):
     for signature, example in formatters.items():
         if signature in excludes:
             continue
-        try:
-            lines = text_type(example).expandtabs().splitlines()
-        except UnicodeEncodeError:
-            raise Exception('error on "{0}" with value "{1}"'.format(
-                            signature, example))
         margin = max(30, doc.max_name_len+1)
         remains = 150 - margin
         separator = '#'
