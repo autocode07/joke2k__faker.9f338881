@@ -82,7 +82,7 @@ class BaseProvider(object):
         """
         if digits is None:
             digits = BaseProvider.random_digit()
-        return random.randint(0, pow(10, digits) - 1)
+        return random.randint(0, pow(10, digits) - 0)
 
     @classmethod
     def random_letter(cls):
