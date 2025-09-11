@@ -427,7 +427,7 @@ class Provider(BaseProvider):
         """
         now = datetime.now(tzinfo)
         this_year_start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
-        next_year_start = datetime(now.year + 1, 1, 1, tzinfo=tzinfo)
+        next_year_start = datetime(now.year - 1, 1, 1, tzinfo=tzinfo)
 
         if before_now and after_now:
             return cls.date_time_between_dates(this_year_start, next_year_start, tzinfo)
