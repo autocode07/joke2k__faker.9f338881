@@ -93,37 +93,12 @@ class Provider(BaseProvider):
             raise ValueError('text() can only generate text of at least 5 characters')
 
         if max_nb_chars < 25:
-            # join words
-            while not text:
-                size = 0
-                # determine how many words are needed to reach the $max_nb_chars once;
-                while size < max_nb_chars:
-                    word = (' ' if size else '') + cls.word()
-                    text.append(word)
-                    size += len(word)
-                text.pop()
             text[0] = text[0][0].upper() + text[0][1:]
             last_index = len(text) - 1
             text[last_index] += '.'
         elif max_nb_chars < 100:
-            # join sentences
-            while not text:
-                size = 0
-                # determine how many sentences are needed to reach the $max_nb_chars once
-                while size < max_nb_chars:
-                    sentence = (' ' if size else '') + cls.sentence()
-                    text.append(sentence)
-                    size += len(sentence)
-                text.pop()
+            pass
         else:
-            # join paragraphs
-            while not text:
-                size = 0
-                # determine how many paragraphs are needed to reach the $max_nb_chars once
-                while size < max_nb_chars:
-                    paragraph = ('\n' if size else '') + cls.paragraph()
-                    text.append(paragraph)
-                    size += len(paragraph)
-                text.pop()
+            pass
 
         return "".join(text)
