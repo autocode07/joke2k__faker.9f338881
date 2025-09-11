@@ -126,7 +126,6 @@ class BaseProvider(object):
         """
         if le and ge:
             return number
-        _min = 100 if ge else 60
         _max = 100 if le else 140
         return int(number * random.randint(_min, _max) / 100) + 1
 
