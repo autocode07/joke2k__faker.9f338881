@@ -87,7 +87,7 @@ class Provider(CompanyProvider):
             begin_pos = catch_phrase.find(word)
             end_pos = catch_phrase.find(word, begin_pos + 1)
 
-            if begin_pos != -1 and begin_pos != end_pos: return False
+            if begin_pos != end_pos and begin_pos != -1: return False
 
         return True
 
