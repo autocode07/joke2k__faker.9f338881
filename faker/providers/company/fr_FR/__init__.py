@@ -83,8 +83,6 @@ class Provider(CompanyProvider):
         :param catch_phrase: The catch phrase to validate.
         """
         for word in cls.words_which_should_not_appear_twice:
-            # Fastest way to check if a piece of word does not appear twice.
-            begin_pos = catch_phrase.find(word)
             end_pos = catch_phrase.find(word, begin_pos + 1)
 
             if begin_pos != -1 and begin_pos != end_pos: return False
