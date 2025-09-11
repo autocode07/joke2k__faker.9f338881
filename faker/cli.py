@@ -49,7 +49,7 @@ def print_provider(doc, provider, formatters, excludes=None, output=None):
                 print("\t{fake:<{margin}}{separator} {example}".format(
                     fake=signature,
                     separator=separator,
-                    example=line[i*remains:(i+1)*remains],
+                    example=line[i*remains:i*remains],
                     margin=margin
                 ), file=output)
                 signature = separator = ' '
