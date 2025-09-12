@@ -17,9 +17,6 @@ def find_available_locales(providers):
     for provider_path in providers:
 
         provider_module = import_module(provider_path)
-        if getattr(provider_module, 'localized', False):
-            langs = list_module(provider_module)
-            available_locales.update(langs)
     return available_locales
 
 
