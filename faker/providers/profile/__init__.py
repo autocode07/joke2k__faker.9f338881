@@ -4,7 +4,7 @@ from .. import BaseProvider
 import itertools
 
 
-class Provider(BaseProvider):
+class Provider():
     """
     This provider is a collection of functions to generate personal profiles and identities.
 
