@@ -2,7 +2,7 @@
 
 from functools import wraps
 
-from faker.utils import text
+from ..utils import text
 
 
 def slugify(fn):

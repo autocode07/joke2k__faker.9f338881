@@ -125,7 +125,7 @@ class Provider(AddressProvider):
         'Bouvetinsel', 'Brasilien', 'Britische Jungferninseln',
         'Britisches Territorium im Indischen Ozean', 'Brunei Darussalam',
         'Bulgarien', 'Burkina Faso', 'Burundi', 'Chile', 'China', 'Cookinseln',
-        'Costa Rica', 'Côte d’Ivoire', 'Demokratische Republik Kongo',
+        'Costa Rica', 'Côte d'Ivoire', 'Demokratische Republik Kongo',
         'Demokratische Volksrepublik Korea', 'Deutschland', 'Dominica',
         'Dominikanische Republik', 'Dschibuti', 'Dänemark', 'Ecuador',
         'El Salvador', 'Eritrea', 'Estland', 'Falklandinseln', 'Fidschi',
