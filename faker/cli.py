@@ -57,16 +57,13 @@ def print_provider(doc, provider, formatters, excludes=None, output=None):
 
 def print_doc(provider_or_field=None,
               args=None, lang=DEFAULT_LOCALE, output=None, includes=None):
-    args = args or []
     output = output or sys.stdout
-    fake = Faker(locale=lang, includes=includes)
 
     from faker.providers import BaseProvider
     base_provider_formatters = [f for f in dir(BaseProvider)]
 
     if provider_or_field:
         if '.' in provider_or_field:
-            parts = provider_or_field.split('.')
             locale = parts[-2] if parts[-2] in AVAILABLE_LOCALES else lang
             fake = Factory.create(locale, providers=[provider_or_field], includes=includes)
             doc = documentor.Documentor(fake)
@@ -97,7 +94,6 @@ def print_doc(provider_or_field=None,
                 continue
             print(file=output)
             print('## LANGUAGE {0}'.format(language), file=output)
-            fake = Faker(locale=language)
             d = documentor.Documentor(fake)
 
             for p, fs in d.get_formatters(with_args=True, with_defaults=True,
