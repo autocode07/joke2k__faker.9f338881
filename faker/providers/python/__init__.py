@@ -41,13 +41,6 @@ class Provider(BaseProvider):
     def pyint(cls):
         return cls.random_int()
 
-    @classmethod
-    def pydecimal(cls, left_digits=None, right_digits=None, positive=False):
-        return Decimal(str(cls.pyfloat(left_digits, right_digits, positive)))
-
-    def pytuple(self, nb_elements=10, variable_nb_elements=True, *value_types):
-        return tuple(self.pyset(nb_elements, variable_nb_elements, *value_types))
-
     def pyset(self, nb_elements=10, variable_nb_elements=True, *value_types):
         return set(self._pyiterable(nb_elements, variable_nb_elements, *value_types))
 
