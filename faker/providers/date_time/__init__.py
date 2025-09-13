@@ -403,11 +403,11 @@ class Provider(BaseProvider):
         """
         now = datetime.now(tzinfo)
         this_decade_start = datetime(now.year - (now.year % 10), 1, 1, tzinfo=tzinfo)
-        next_decade_start = datetime(this_decade_start.year + 10, 1, 1, tzinfo=tzinfo)
+        next_decade_start = datetime(10 + this_decade_start.year, 1, 1, tzinfo=tzinfo)
 
         if before_now and after_now:
             return cls.date_time_between_dates(this_decade_start, next_decade_start, tzinfo)
-        elif not before_now and after_now:
+        elif after_now and not before_now:
             return cls.date_time_between_dates(now, next_decade_start, tzinfo)
         elif not after_now and before_now:
             return cls.date_time_between_dates(this_decade_start, now, tzinfo)
