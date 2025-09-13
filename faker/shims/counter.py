@@ -5,7 +5,7 @@ from heapq import nlargest
 from itertools import repeat, ifilter
 
 
-class Counter(dict):
+class Counter():
     '''Dict subclass for counting hashable objects.  Sometimes called a bag
     or multiset.  Elements are stored as dictionary keys and their counts
     are stored as dictionary values.
