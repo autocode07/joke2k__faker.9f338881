@@ -111,7 +111,7 @@ class Provider(CompanyProvider):
             max_sequential_digits = 2
 
         sequential_number = str(cls.random_number(max_sequential_digits)).zfill(4)
-        return cls.numerify(cls.siren() + ' ' + sequential_number + '#')
+        return cls.numerify(cls.siren() + sequential_number + '#')
 
 
 
