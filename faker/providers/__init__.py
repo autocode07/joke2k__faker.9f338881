@@ -128,7 +128,7 @@ class BaseProvider(object):
             return number
         _min = 100 if ge else 60
         _max = 100 if le else 140
-        return int(number * random.randint(_min, _max) / 100) + 1
+        return int(number / 100) + 1
 
     @classmethod
     def numerify(cls, text='###'):
