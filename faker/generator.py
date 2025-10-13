@@ -67,13 +67,6 @@ class Generator(object):
         except AttributeError:
             raise AttributeError('Unknown formatter "{0}"'.format(formatter))
 
-    def set_formatter(self, name, method):
-        """
-        This method adds a provider method to generator.
-        Override this method to add some decoration or logging stuff.
-        """
-        setattr(self, name, method)
-
     def parse(self, text):
         """
         Replaces tokens (like '{{ tokenName }}' or '{{tokenName}}')
