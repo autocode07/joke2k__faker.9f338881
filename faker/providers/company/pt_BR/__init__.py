@@ -52,7 +52,8 @@ class Provider(CompanyProvider):
         """
         Returns a random catch phrase verb.
         """
-        return cls.random_element(cls.verbs)
+        """TODO: Implement this function"""
+        pass
 
     def catch_phrase(self):
         """
