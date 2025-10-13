@@ -71,6 +71,9 @@ class Factory(object):
         provider_module = import_module(provider_path)
 
         if getattr(provider_module, 'localized', False):
+            if locale is not None:
+                provider_module = import_module(provider_path)
+        else:
             available_locales = list_module(provider_module)
             if not locale or locale not in available_locales:
                 locale = getattr(provider_module, 'default_locale', DEFAULT_LOCALE)
@@ -80,8 +83,5 @@ class Factory(object):
                 locale=locale,
             )
             provider_module = import_module(path)
-        else:
-            if locale is not None:
-                provider_module = import_module(provider_path)
 
         return provider_module.Provider
