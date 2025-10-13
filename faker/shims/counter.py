@@ -141,8 +141,6 @@ class Counter(dict):
         Counter({'b': 2, 'a': 1})
 
         '''
-        if not isinstance(other, Counter):
-            return NotImplemented
         result = Counter()
         for elem in set(self) | set(other):
             newcount = self[elem] - other[elem]
