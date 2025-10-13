@@ -58,13 +58,28 @@ class Provider(BaseProvider):
         return self.random_element([self.pylist, self.pytuple, self.pyset])(nb_elements, variable_nb_elements, *value_types)
 
     def _random_type(self, type_list):
-        value_type = self.random_element(type_list)
-
-        method_name = "py{0}".format(value_type)
-        if hasattr(self, method_name):
-            value_type = method_name
-
-        return self.generator.format(value_type)
+        """TODO: Implement this function"""
+        # Randomly select a type from the list
+        selected_type = self.random_element(type_list)
+    
+        # Map type names to their corresponding methods
+        type_mapping = {
+            'str': self.pystr,
+            'float': self.pyfloat,
+            'int': self.pyint,
+            'decimal': self.pydecimal,
+            'bool': self.pybool,
+            'date_time': lambda: self.generator.date_time(),
+            'uri': lambda: self.generator.uri(),
+            'email': lambda: self.generator.email(),
+        }
+    
+        # Get the appropriate method for the selected type
+        if selected_type in type_mapping:
+            return type_mapping[selected_type]()
+        else:
+            # Fallback to string if type is not recognized
+            return self.pystr()
 
     def _pyiterable(self, nb_elements=10, variable_nb_elements=True, *value_types):
 

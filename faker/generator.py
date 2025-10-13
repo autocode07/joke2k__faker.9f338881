@@ -20,23 +20,8 @@ class Generator(object):
             list(self.__config.items()) + list(config.items()))
 
     def add_provider(self, provider):
-
-        if type(provider) is type:
-            provider = provider(self)
-
-        self.providers.insert(0, provider)
-
-        for method_name in dir(provider):
-            # skip 'private' method
-            if method_name.startswith('_'):
-                continue
-
-            faker_function = getattr(provider, method_name)
-
-            if hasattr(faker_function, '__call__') or \
-                    isinstance(faker_function, (classmethod, staticmethod)):
-                # add all faker method to generator
-                self.set_formatter(method_name, faker_function)
+        """TODO: Implement this function"""
+        pass
 
     def provider(self, name):
         try:
