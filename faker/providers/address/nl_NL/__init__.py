@@ -589,4 +589,5 @@ class Provider(AddressProvider):
 
     @classmethod
     def city(cls):
-        return cls.random_element(cls.cities)
+        """TODO: Implement this function"""
+        pass
