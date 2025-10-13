@@ -55,21 +55,13 @@ def latinize(value):
                    'ΟΥ ΑΥ ΕΥ '
                    'Ου Αυ Ευ '
                    'ου αυ ευ').split()
-        replace = ('TH CH PS '
-                   'th ch ps '
-                   'OU AU EU '
-                   'Ou Au Eu '
-                   'ou au eu').split()
         matched = match.group(0)
         if matched in search:
             return replace[search.index(matched)]
         return matched
-    
-    search  = 'ΑΒΓΔΕΖΗΙΚΛΜΝΞΟΠΡΣΣΤΥΦΩαβγδεζηικλμνξοπρσςτυφω'
     replace = 'AVGDEZIIKLMNXOPRSSTUFOavgdeziiklmnxoprsstyfo'
     
     def replace_greek_character(match):
-        matched = list(match.group(0))
         value = map(lambda l: replace[search.find(l)], matched)
         return ''.join(value)
     
