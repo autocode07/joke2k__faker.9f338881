@@ -10,28 +10,6 @@ class Provider(BaseProvider):
 
     """
 
-    def simple_profile(self):
-        """
-        Generates a basic profile with personal informations
-        """
-
-        sex = self.random_element(["F", "M"])
-        if sex == 'F':
-            name = self.generator.name_female()
-        elif sex == 'M':
-            name = self.generator.name_male()
-        return {
-            "username": self.generator.user_name(),
-            "name": name,
-            "sex": sex,
-            "address": self.generator.address(),
-            "mail": self.generator.free_email(),
-
-            #"password":self.generator.password()
-            "birthdate": self.generator.date(),
-
-        }
-
     def profile(self, fields=None):
         """
         Generates a complete profile.
