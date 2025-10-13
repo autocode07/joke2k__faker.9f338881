@@ -4,7 +4,7 @@ default_locale = 'la'
 from .. import BaseProvider
 
 
-class Provider(BaseProvider):
+class Provider():
     @classmethod
     def word(cls):
         """
